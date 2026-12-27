@@ -6,6 +6,7 @@ function syncSound() {
   const muted = video.muted;
   sound.setAttribute('aria-pressed', String(!muted));
   label.textContent = muted ? 'Ativar áudio' : 'Desativar áudio';
+  sound.setAttribute('aria-label', muted ? 'Ativar áudio' : 'Desativar áudio');
 }
 
 sound.addEventListener('click', async () => {
