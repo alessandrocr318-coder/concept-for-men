@@ -9,8 +9,15 @@ function syncSound() {
 }
 
 sound.addEventListener('click', async () => {
-  video.muted = !video.muted;
-  if (!video.muted) await video.play().catch(() => {});
+  const wasMuted = video.muted;
+  if (wasMuted) {
+    video.muted = false;
+    video.volume = 1;
+    await video.play().catch(() => {});
+    if (video.muted) label.textContent = 'Toque no vídeo para ouvir';
+  } else {
+    video.muted = true;
+  }
   syncSound();
 });
 
